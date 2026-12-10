@@ -68,6 +68,7 @@ uv run geistendard --help
 - `--styles`: `normal`, `italic`, 또는 둘 다. 기본 Geist 소스는 `normal`만 지원
 - `--korean-italic-mode`: italic 변형에서 한글/CJK를 처리하는 정책. 현재는 `upright`
 - `--korean-scale`: 한글/CJK 글리프 맞춤에 사용할 시각적 배율
+- `--font-version`: 생성 폰트에 기록할 버전. 기본값은 설치된 Geistendard 패키지 버전
 - `--scale`: `--korean-scale`의 호환성 별칭
 
 기본 한글 배율은 `1.10`입니다.
@@ -99,6 +100,35 @@ uv run geistendard --latin-source jetbrains-nerd --weights Regular Bold --styles
 upright/italic 매트릭스를 유지합니다. 이 빌더는 Geist italic 파일을 임의로
 만들지 않습니다. italic 터미널 폰트가 중요해지면 실제 italic 파일이 있는 라틴
 소스 프로필을 사용해야 합니다.
+
+## 폰트 패밀리 이름
+
+Geistendard는 GDI 및 DirectWrite/Core Text 기반 앱과의 호환성을 위해
+OpenType RIBBI 이름 체계를 따릅니다.
+
+- 최신 앱(macOS, Windows Terminal, VS Code, JetBrains IDE, 브라우저)에서는
+  설치된 굵기와 스타일이 하나의 `Geistendard` 패밀리 아래에 표시됩니다
+  (name ID 16/17).
+- Windows GDI 앱(PuTTY, KiTTY, 일부 오래된 에디터)에서는 `Geistendard`에
+  Regular와 Bold가 표시되며, Italic과 Bold Italic도 설치했다면 같은 패밀리에
+  표시됩니다. 나머지 굵기는 `Geistendard Thin`, `Geistendard ExtraLight`,
+  `Geistendard Light`, `Geistendard Medium`, `Geistendard SemiBold`,
+  `Geistendard ExtraBold`라는 별도 패밀리로 표시됩니다.
+
+Windows에서 업그레이드할 때는 Windows가 이전 폰트 정보를 캐시하지 않도록
+기존 Geistendard 폰트를 모두 제거한 뒤 새 파일을 설치하세요.
+
+macOS에서 업그레이드할 때는 새 파일을 기존 파일 위에 덮어쓰지 마세요. 서체 관리자(Font
+Book)는 설치된 폰트 파일별 정보를 따로 보관하므로, 파일을 교체한 뒤에도 이전 버전과
+이름을 계속 표시할 수 있습니다. 대신 다음 순서로 진행하세요.
+
+1. 서체 관리자에서 Geistendard 패밀리를 선택하고 파일 → "Geistendard" 제거를 선택합니다.
+2. 새 파일을 더블클릭하거나 서체 관리자로 끌어다 놓아 설치합니다.
+
+앱은 항상 설치된 파일 자체를 사용하며, 영향을 받는 것은 서체 관리자의 정보 패널뿐입니다.
+설치된 버전은 터미널에서
+`system_profiler SPFontsDataType | grep -A20 "Geistendard-Regular.ttf:" | grep Version`
+명령으로 확인할 수 있습니다.
 
 ## 범위
 

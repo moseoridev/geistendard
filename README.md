@@ -67,6 +67,8 @@ Important options:
   `normal` only
 - `--korean-italic-mode`: Korean/CJK policy for italic variants, currently `upright`
 - `--korean-scale`: visual scale for Korean/CJK glyph fitting
+- `--font-version`: version written into the generated fonts, defaulting to the
+  installed Geistendard package version
 - `--scale`: compatibility alias for `--korean-scale`
 
 The default Korean scale is `1.10`.
@@ -98,6 +100,34 @@ The optional `jetbrains-nerd` profile keeps the original 16 upright/italic
 JetBrainsMono Nerd Font Mono matrix. Geist italic variants are intentionally not
 invented by this builder; use a Latin source profile with real italic files if
 italic terminal fonts become important.
+
+## Font Family Names
+
+Geistendard follows the OpenType RIBBI naming model for compatibility with both
+GDI-based and DirectWrite/Core Text-based applications:
+
+- Modern applications (macOS, Windows Terminal, VS Code, JetBrains IDEs,
+  browsers) group the installed weights and styles under `Geistendard`
+  (name IDs 16/17).
+- Windows GDI applications (PuTTY, KiTTY, older editors) group Regular and Bold
+  under `Geistendard`, along with Italic and Bold Italic if installed. Other
+  weights appear as separate families: `Geistendard Thin`, `Geistendard ExtraLight`,
+  `Geistendard Light`, `Geistendard Medium`, `Geistendard SemiBold` and
+  `Geistendard ExtraBold`.
+
+When upgrading on Windows, uninstall every older Geistendard face before installing
+the new files so that Windows does not keep cached font metadata.
+
+When upgrading on macOS, do not copy the new files over the old ones. Font Book
+keeps its own record of each installed font file and may continue to show the old
+version and names even after the files have been replaced. Instead:
+
+1. In Font Book, select the Geistendard family and choose File → Remove "Geistendard".
+2. Install the new files by double-clicking them or dragging them into Font Book.
+
+Applications always use the installed files themselves; only Font Book's
+information panel is affected. To check the installed version from Terminal, run
+`system_profiler SPFontsDataType | grep -A20 "Geistendard-Regular.ttf:" | grep Version`.
 
 ## Scope
 
